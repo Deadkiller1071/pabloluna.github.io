@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pablo A. Luna - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0C0C0C 0%, #111111 100%);
+            color: #E8E8E8;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 0;
+            width: 320px;
+            height: 100vh;
+            background: #1A1A1A;
+            padding: 40px 30px;
+            border-right: 1px solid rgba(255,255,255,0.08);
+            overflow-y: auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-section {
+            margin-bottom: 40px;
+        }
+
+        .profile-section h1 {
+            font-size: 2em;
+            font-weight: 700;
+            color: #E8E8E8;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-section .location {
+            color: #A5A5A5;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: #A5A5A5;
+            font-size: 0.88em;
+            transition: all 0.3s ease;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .contact-item:hover {
+            color: #4A90E2;
+            background: rgba(74, 144, 226, 0.05);
+            transform: translateX(4px);
+        }
+
+        .contact-item .icon {
+            font-size: 1.1em;
+            min-width: 20px;
+            font-weight: 600;
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .nav-section {
+            margin-top: 50px;
+        }
+
+        .nav-section h3 {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #A5A5A5;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 10px 12px;
+            color: #A5A5A5;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .nav-link:hover {
+            color: #4A90E2;
+            background: rgba(74, 144, 226, 0.08);
+            transform: translateX(4px);
+            box-shadow: 0 0 12px rgba(74, 144, 226, 0.15);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 60px 80px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #E8E8E8;
+            margin-bottom: 30px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(74, 144, 226, 0.3);
+            letter-spacing: -0.5px;
+        }
+
+        /* Objective */
+        .objective-text {
+            background: #1A1A1A;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: #E8E8E8;
+            line-height: 1.8;
+            font-size: 1.05em;
+            transition: all 0.3s ease;
+        }
+
+        .objective-text:hover {
+            border-color: rgba(74, 144, 226, 0.3);
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.08);
+        }
+
+        /* Experience Item */
+        .experience-item {
+            background: #1A1A1A;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            border-color: rgba(74, 144, 226, 0.3);
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.08);
+        }
+
+        .experience-header {
+            padding: 24px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            user-select: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .experience-header:hover {
+            background: rgba(74, 144, 226, 0.03);
+        }
+
+        .experience-header:hover .toggle-icon {
+            color: #4A90E2;
+        }
+
+        .experience-info h3 {
+            font-size: 1.3em;
+            color: #E8E8E8;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .experience-info .company {
+            color: #4A90E2;
+            font-size: 1em;
+            margin-bottom: 4px;
+        }
+
+        .experience-info .date {
+            color: #A5A5A5;
+            font-size: 0.9em;
+        }
+
+        .toggle-icon {
+            color: #A5A5A5;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .experience-item.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .experience-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .experience-item.active .experience-details {
+            max-height: 1000px;
+        }
+
+        .experience-content {
+            padding: 0 30px 24px 30px;
+            color: #A5A5A5;
+        }
+
+        .experience-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-content li {
+            padding-left: 24px;
+            position: relative;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .experience-content li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #4A90E2;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #1A1A1A;
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: rgba(74, 144, 226, 0.3);
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .skill-card h4 {
+            color: #4A90E2;
+            margin-bottom: 14px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-card li {
+            color: #A5A5A5;
+            line-height: 1.7;
+            font-size: 0.95em;
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .skill-card li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #4A90E2;
+        }
+
+        /* Education & Availability */
+        .info-card {
+            background: #1A1A1A;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(74, 144, 226, 0.3);
+            box-shadow: 0 4px 20px rgba(74, 144, 226, 0.08);
+        }
+
+        .info-card h3 {
+            color: #E8E8E8;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            color: #A5A5A5;
+            line-height: 1.7;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px;
+        }
+
+        .info-card li {
+            color: #A5A5A5;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .info-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4A90E2;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 280px;
+                padding: 30px 25px;
+            }
+
+            .main-content {
+                padding: 50px 60px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+                padding: 30px 40px;
+            }
+
+            .profile-section h1 {
+                font-size: 2.2em;
+            }
+
+            .main-content {
+                padding: 40px 40px;
+            }
+
+            .nav-section {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 1.6em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+
+            .sidebar {
+                padding: 25px 20px;
+            }
+
+            .profile-section h1 {
+                font-size: 1.8em;
+            }
+
+            .profile-section .location {
+                font-size: 0.85em;
+            }
+
+            .contact-item {
+                font-size: 0.85em;
+                padding: 6px;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .section {
+                margin-bottom: 45px;
+            }
+
+            .section-title {
+                font-size: 1.4em;
+                margin-bottom: 20px;
+            }
+
+            .objective-text {
+                padding: 20px;
+                font-size: 1em;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .skill-card {
+                padding: 20px;
+            }
+
+            .experience-item {
+                margin-bottom: 15px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                gap: 12px;
+                padding: 20px;
+                align-items: stretch;
+            }
+
+            .experience-info h3 {
+                font-size: 1.2em;
+            }
+
+            .experience-info .company {
+                font-size: 0.95em;
+            }
+
+            .experience-info .date {
+                font-size: 0.85em;
+            }
+
+            .toggle-icon {
+                position: absolute;
+                right: 20px;
+                top: 20px;
+                font-size: 1.3em;
+            }
+
+            .experience-content {
+                padding: 0 20px 20px 20px;
+            }
+
+            .experience-content li {
+                font-size: 0.95em;
+                margin-bottom: 10px;
+            }
+
+            .info-card {
+                padding: 20px;
+            }
+
+            .info-card h3 {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            .sidebar {
+                padding: 20px 16px;
+            }
+
+            .profile-section h1 {
+                font-size: 1.6em;
+            }
+
+            .main-content {
+                padding: 25px 16px;
+            }
+
+            .section-title {
+                font-size: 1.3em;
+            }
+
+            .objective-text {
+                padding: 18px;
+                font-size: 0.98em;
+            }
+
+            .experience-header {
+                padding: 16px;
+            }
+
+            .experience-info h3 {
+                font-size: 1.1em;
+                padding-right: 30px;
+            }
+
+            .toggle-icon {
+                right: 16px;
+                top: 16px;
+            }
+
+            .experience-content {
+                padding: 0 16px 16px 16px;
+            }
+
+            .skill-card {
+                padding: 18px;
+            }
+
+            .info-card {
+                padding: 18px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: #000;
+            }
+
+            .container {
+                max-width: 100%;
+                display: block;
+            }
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+                page-break-after: avoid;
+                background: white;
+                border: none;
+            }
+
+            .nav-section {
+                display: none;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .experience-item {
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+                background: white;
+            }
+
+            .experience-details {
+                max-height: none !important;
+            }
+
+            .toggle-icon {
+                display: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            * {
+                color: #000 !important;
+                background: white !important;
+                border-color: #ccc !important;
+            }
+
+            .section-title {
+                color: #000 !important;
+                border-color: #000 !important;
+            }
+        }
+
+        /* Glowing Focus Effect */
+        *:focus {
+            outline: 2px solid #4A90E2;
+            outline-offset: 2px;
+            box-shadow: 0 0 12px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0C0C0C;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4A90E2;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #357ABD;
+        }
+
+        /* Touch optimization for mobile */
+        @media (hover: none) and (pointer: coarse) {
+            .experience-header {
+                padding: 20px;
+                -webkit-tap-highlight-color: rgba(74, 144, 226, 0.1);
+            }
+
+            .nav-link, .contact-item {
+                -webkit-tap-highlight-color: rgba(74, 144, 226, 0.1);
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            .toggle-icon {
+                font-size: 1.8em;
+                padding: 10px;
+            }
+        }
+
+        /* Landscape mobile optimization */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .sidebar {
+                padding: 20px;
+            }
+
+            .main-content {
+                padding: 25px 30px;
+            }
+
+            .section {
+                margin-bottom: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <h1>Pablo A. Luna</h1>
+                <p class="location">801N Granada DR, Unit 37C<br>Madera, CA 93639</p>
+                
+                <div class="contact-item">
+                    <span class="icon">@</span>
+                    <a href="mailto:Pablo.luna1071@hotmail.com">Pablo.luna1071@hotmail.com</a>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="icon">☎</span>
+                    <a href="tel:+15102586426">(510) 258-6426</a>
+                </div>
+            </div>
+
+            <nav class="nav-section">
+                <h3>Navigation</h3>
+                <a href="#objective" class="nav-link">Objective</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#availability" class="nav-link">Availability</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Objective -->
+            <section id="objective" class="section">
+                <h2 class="section-title">Objective</h2>
+                <div class="objective-text">
+                    Enthusiastic and passionate team member with proven experience in fast-paced food service environments. Friendly communicator eager to learn, grow, and contribute to delivering exceptional customer service. Available for full-time or part-time opportunities with flexible scheduling.
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="section">
+                <h2 class="section-title">Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h4>Customer Service</h4>
+                        <ul>
+                            <li>Friendly & Enthusiastic Attitude</li>
+                            <li>Customer Service Excellence</li>
+                            <li>Strong Communicator</li>
+                            <li>Team-Oriented & Collaborative</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h4>Work Abilities</h4>
+                        <ul>
+                            <li>Fast-Paced Multitasking</li>
+                            <li>Detail-Oriented & Responsible</li>
+                            <li>Quick Learner</li>
+                            <li>Technology Proficient</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <h4>Languages</h4>
+                        <ul>
+                            <li>English (Fluent)</li>
+                            <li>Spanish (Intermediate)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="section">
+                <h2 class="section-title">Relevant Experience</h2>
+
+                <div class="experience-item active">
+                    <div class="experience-header">
+                        <div class="experience-info">
+                            <h3>Team Member</h3>
+                            <div class="company">Jack In The Box, Alameda</div>
+                            <div class="date">March 2024 - February 2025</div>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="experience-details">
+                        <div class="experience-content">
+                            <ul>
+                                <li>Served 60-80 customers per shift while demonstrating friendly and enthusiastic attitude in a fast-paced food service environment</li>
+                                <li>Processed 100+ orders weekly across multiple stations including cashier, food prep, and assembly</li>
+                                <li>Consistently achieved standard 3-5 minute service times during high-volume periods through efficient multitasking</li>
+                                <li>Trained 2 new team members on food preparation procedures, cashier operations, and customer service standards</li>
+                                <li>Provided exceptional customer service, creating a welcoming atmosphere that customers expect and enjoy</li>
+                                <li>Showed passion for helping others by going the extra mile for both customers and fellow team members</li>
+                                <li>Consistently completed daily tasks including food preparation, order accuracy, and maintaining cleanliness standards</li>
+                                <li>Collaborated with team to ensure smooth operations while maintaining quality during rush periods</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-info">
+                            <h3>Delivery Driver</h3>
+                            <div class="company">Hedwig Xpress LLC., Oakland</div>
+                            <div class="date">December 2023 - February 2024</div>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="experience-details">
+                        <div class="experience-content">
+                            <ul>
+                                <li>Completed 20-25 deliveries daily with 95%+ on-time delivery rate across Oakland and surrounding areas</li>
+                                <li>Achieved zero traffic violations and accident-free driving record over 3-month period</li>
+                                <li>Excelled in adhering to traffic laws and transporting materials efficiently in vehicles under three tons</li>
+                                <li>Demonstrated responsibility by performing routine vehicle maintenance checks and verifying inventory loads accurately</li>
+                                <li>Communicated with dispatch and customers to ensure timely deliveries and resolve any issues</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-info">
+                            <h3>Server Rack Installer</h3>
+                            <div class="company">Skydek Electrical, Oregon, Iowa, Nevada</div>
+                            <div class="date">March 2022 - October 2023</div>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="experience-details">
+                        <div class="experience-content">
+                            <ul>
+                                <li>Contributed to installation of 150+ server racks across 12 data center projects in Oregon, Nevada, and Iowa</li>
+                                <li>Upheld perfect safety record with zero incidents over 19-month period in high-risk environment</li>
+                                <li>Operated equipment and assembled server racks while ensuring 100% compliance with safety protocols</li>
+                                <li>Coordinated with 5-8 team members to move heavy server parts weighing up to 200 lbs</li>
+                                <li>Traveled to multiple states, demonstrating reliability and commitment to completing projects on schedule</li>
+                                <li>Transferred tools and equipment between workstations, contributing to efficient assembly processes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-info">
+                            <h3>Laborer</h3>
+                            <div class="company">Quality Tile Installation, San Leandro</div>
+                            <div class="date">July 2022 - August 2023</div>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="experience-details">
+                        <div class="experience-content">
+                            <ul>
+                                <li>Assisted in completing 25+ residential and commercial tile installation projects</li>
+                                <li>Prepared and finished approximately 3,000+ square feet of tile work including marble installations</li>
+                                <li>Transported heavy machinery and materials safely, sustaining zero workplace injuries</li>
+                                <li>Cut metal lath, cut and polished marble, spread adhesive for tiles, and assisted in finishing joints</li>
+                                <li>Cleaned work areas before and after installations, ensuring customer satisfaction</li>
+                                <li>Worked collaboratively with 3-person installation team to complete projects on schedule</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="info-card">
+                    <h3>High School Diploma</h3>
+                    <p>Royal Sunset High School - June 2019</p>
+                </div>
+            </section>
+
+            <!-- Availability -->
+            <section id="availability" class="section">
+                <h2 class="section-title">Availability</h2>
+                <div class="info-card">
+                    <ul>
+                        <li>Immediate hire available</li>
+                        <li>Flexible scheduling (full-time or part-time)</li>
+                        <li>Open to all shifts including weekends and holidays</li>
+                        <li>Reliable transportation</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Collapsible Experience Sections
+        document.querySelectorAll('.experience-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth scroll enhancement
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
